@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Événements</h1>
+    <a href="{{ path('app_event_new') }}" class="btn btn-dark">
+        <i class="bi bi-plus-circle"></i> Créer un événement
+    </a>
+</div>
+
+{# === ÉVÉNEMENTS À VENIR === #}
+<h5 class="text-uppercase text-muted fw-bold mb-3">
+    <i class="bi bi-calendar-check text-success"></i> À venir
+</h5>
+
+{% if upcoming is empty %}
+    <p class="text-muted fst-italic mb-4">Aucun événement à venir.</p>
+{% else %}
+    <div class="row g-3 mb-5">
+    {% for event in upcoming %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center
+                    {% if event.type == 'match' %}bg-success text-white
+                    {% elseif event.type == 'entrainement' %}bg-primary text-white
+                    {% else %}bg-secondary text-white{% endif %}">
+                    <span class="fw-bold">
+                        <i class="bi bi-{% if event.type == 'match' %}trophy{% elseif event.type == 'entrainement' %}activity{% else %}calendar-event{% endif %}"></i>
+                        {{ event.type|capitalize }}
+                    </span>
+                    <span class="small">{{ event.dateStart|date('d/m/Y') }}</span>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">
+                        {{ event.title }}
+                        {% if fullyEvaluated[event.id] is defined %}
+                            <span title="Tous les joueurs sont notés" class="ms-1">
+                                <i class="bi bi-patch-check-fill text-success"></i>
+                            </span>
+                        {% endif %}
+                    </h6>
+                    <ul class="list-unstyled small text-muted mb-0">
+                        <li><i class="bi bi-clock me-1"></i>{{ event.dateStart|date('H:i') }}{% if event.dateEnd %} → {{ event.dateEnd|date('H:i') }}{% endif %}</li>
+                        {% if event.location %}
+                        <li><i class="bi bi-geo-alt me-1"></i>{{ event.location }}</li>
+                        {% endif %}
+                        <li><i class="bi bi-shield-fill me-1"></i>{{ event.team }}</li>
+                        {% if event.description %}
+                        <li class="mt-1 text-truncate"><i class="bi bi-chat-text me-1"></i>{{ event.description }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent d-flex gap-2">
+                    <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-sm btn-outline-secondary flex-fill">
+                        <i class="bi bi-eye"></i> Voir
+                    </a>
+                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-sm btn-warning flex-fill">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                    <form method="post" action="{{ path('app_event_delete', {'id': event.id}) }}"
+                          onsubmit="return confirm('Supprimer cet événement ?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ event.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endif %}
+
+{# === ÉVÉNEMENTS PASSÉS === #}
+<h5 class="text-uppercase text-muted fw-bold mb-3">
+    <i class="bi bi-clock-history text-secondary"></i> Passés
+</h5>
+
+{% if past is empty %}
+    <p class="text-muted fst-italic">Aucun événement passé.</p>
+{% else %}
+    <div class="row g-3">
+    {% for event in past %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm opacity-75">
+                <div class="card-header d-flex justify-content-between align-items-center bg-light text-muted">
+                    <span class="fw-bold">
+                        <i class="bi bi-{% if event.type == 'match' %}trophy{% elseif event.type == 'entrainement' %}activity{% else %}calendar-event{% endif %}"></i>
+                        {{ event.type|capitalize }}
+                    </span>
+                    <span class="small">{{ event.dateStart|date('d/m/Y') }}</span>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">
+                        {{ event.title }}
+                        {% if fullyEvaluated[event.id] is defined %}
+                            <span title="Tous les joueurs sont notés" class="ms-1">
+                                <i class="bi bi-patch-check-fill text-success"></i>
+                            </span>
+                        {% endif %}
+                    </h6>
+                    <ul class="list-unstyled small text-muted mb-0">
+                        <li><i class="bi bi-clock me-1"></i>{{ event.dateStart|date('H:i') }}</li>
+                        {% if event.location %}
+                        <li><i class="bi bi-geo-alt me-1"></i>{{ event.location }}</li>
+                        {% endif %}
+                        <li><i class="bi bi-shield-fill me-1"></i>{{ event.team }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent d-flex gap-2">
+                    <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-sm btn-outline-secondary flex-fill">
+                        <i class="bi bi-eye"></i> Voir
+                    </a>
+                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-sm btn-warning flex-fill">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                    <form method="post" action="{{ path('app_event_delete', {'id': event.id}) }}"
+                          onsubmit="return confirm('Supprimer cet événement ?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ event.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Joueurs{% endblock %}
+
+{% block body %}
+    <h1>Liste des joueurs</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Date de naissance</th>
+                <th>N° licence</th>
+                <th>N° maillot</th>
+                <th>Poste</th>
+                <th>Statut</th>
+                <th>Pied fort</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for player in players %}
+            <tr>
+                <td>{{ player.firstName }}</td>
+                <td>{{ player.lastName }}</td>
+                <td>{{ player.birthDate ? player.birthDate|date('d/m/Y') : '-' }}</td>
+                <td>{{ player.licenseNumber ?? '-' }}</td>
+                <td>{{ player.jerseyNumber ?? '-' }}</td>
+                <td>{{ player.position ? player.position.label() : '-' }}</td>
+                <td>{{ player.status ?? '-' }}</td>
+                <td>{{ player.strongFoot ?? '-' }}</td>
+                <td>
+                    <a href="{{ path('app_player_show', {'id': player.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    <a href="{{ path('app_player_edit', {'id': player.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">Aucun joueur trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_player_new') }}" class="btn btn-dark">Ajouter un joueur</a>
+{% endblock %}

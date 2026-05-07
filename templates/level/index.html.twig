@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Niveaux{% endblock %}
+
+{% block body %}
+    <h1>Liste des niveaux</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for level in levels %}
+            <tr>
+                <td>{{ level.id }}</td>
+                <td>{{ level.name }}</td>
+                <td>
+                    <a href="{{ path('app_level_show', {'id': level.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    <a href="{{ path('app_level_edit', {'id': level.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">Aucun niveau trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_level_new') }}" class="btn btn-dark">Créer un niveau</a>
+{% endblock %}

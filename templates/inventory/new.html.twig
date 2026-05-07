@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel inventaire{% endblock %}
+
+{% block body %}
+    <h1>Créer un inventaire</h1>
+
+    {{ include('inventory/_form.html.twig') }}
+
+    <a href="{{ path('app_inventory_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+{% endblock %}

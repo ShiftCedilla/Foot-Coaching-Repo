@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Tableau de bord</h1>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-fill fs-1 text-primary"></i>
+                <h2 class="mt-2 mb-0 fw-bold">{{ totalPlayers }}</h2>
+                <p class="text-muted mb-0">Joueurs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-shield-fill fs-1 text-warning"></i>
+                <h2 class="mt-2 mb-0 fw-bold">{{ totalTeams }}</h2>
+                <p class="text-muted mb-0">Équipes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-event-fill fs-1 text-success"></i>
+                <h2 class="mt-2 mb-0 fw-bold">{{ totalEvents }}</h2>
+                <p class="text-muted mb-0">Événements</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5 class="fw-bold mb-3">Prochains événements</h5>
+{% if upcomingEvents is empty %}
+    <p class="text-muted fst-italic">Aucun événement à venir.</p>
+{% else %}
+    <div class="list-group shadow-sm">
+    {% for event in upcomingEvents %}
+        <a href="{{ path('app_event_show', {'id': event.id}) }}"
+           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            <div>
+                <span class="fw-semibold">{{ event.title }}</span>
+                <small class="text-muted ms-2">{{ event.team }}</small>
+            </div>
+            <small class="text-muted">{{ event.dateStart|date('d/m/Y H:i') }}</small>
+        </a>
+    {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

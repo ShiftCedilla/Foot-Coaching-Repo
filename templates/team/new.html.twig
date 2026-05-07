@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle équipe{% endblock %}
+
+{% block body %}
+    <h1>Créer une équipe</h1>
+
+    {{ include('team/_form.html.twig') }}
+
+    <a href="{{ path('app_team_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+{% endblock %}

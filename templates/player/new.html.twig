@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau joueur{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un joueur</h1>
+
+    {{ include('player/_form.html.twig') }}
+
+    <a href="{{ path('app_player_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+{% endblock %}

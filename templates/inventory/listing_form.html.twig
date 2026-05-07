@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau bon — {{ inventory.name }}{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un bon à "{{ inventory.name }}"</h1>
+
+    {{ form_start(form) }}
+        <div class="mb-3">
+            {{ form_label(form.name, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.name) }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Articles</label>
+            <div class="border rounded p-3">
+                {% for item in form.inventoryItems %}
+                    <div class="form-check">
+                        {{ form_widget(item, {'attr': {'class': 'form-check-input'}}) }}
+                        {{ form_label(item, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    </div>
+                {% endfor %}
+            </div>
+            {{ form_errors(form.inventoryItems) }}
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            <i class="bi bi-check-circle"></i> Enregistrer
+        </button>
+        <a href="{{ path('app_inventory_index') }}" class="btn btn-secondary ms-2">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

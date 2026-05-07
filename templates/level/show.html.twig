@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Niveau - {{ level.name }}{% endblock %}
+
+{% block body %}
+    <h1>Détail du niveau</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ level.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ level.name }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_level_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+    <a href="{{ path('app_level_edit', {'id': level.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+
+    {{ include('level/_delete_form.html.twig') }}
+{% endblock %}

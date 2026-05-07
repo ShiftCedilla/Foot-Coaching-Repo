@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le niveau{% endblock %}
+
+{% block body %}
+    <h1>Modifier le niveau</h1>
+
+    {{ include('level/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <a href="{{ path('app_level_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+
+    {{ include('level/_delete_form.html.twig') }}
+{% endblock %}

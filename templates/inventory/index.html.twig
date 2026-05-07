@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inventaires{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Gestion des inventaires</h1>
+    <a href="{{ path('app_inventory_new') }}" class="btn btn-dark">
+        <i class="bi bi-plus-circle"></i> Nouvel inventaire
+    </a>
+</div>
+
+{% if inventories is empty %}
+    <div class="alert alert-info">Aucun inventaire créé. Commencez par en créer un.</div>
+{% endif %}
+
+<div class="accordion" id="accordionInventaire">
+{% for inventory in inventories %}
+    <div class="accordion-item border mb-3 rounded">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-bold" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#inv{{ inventory.id }}">
+                <i class="bi bi-archive me-2 text-warning"></i>
+                {{ inventory.name }}
+                <span class="badge bg-secondary ms-2">{{ inventory.listings|length }} bon(s)</span>
+            </button>
+        </h2>
+
+        <div id="inv{{ inventory.id }}" class="accordion-collapse collapse">
+            <div class="accordion-body p-3">
+
+                {# Boutons de gestion de l'inventaire #}
+                <div class="d-flex gap-2 mb-3">
+                    <a href="{{ path('app_inventory_listing_new', {'id': inventory.id}) }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus"></i> Ajouter un bon
+                    </a>
+                    <a href="{{ path('app_inventory_edit', {'id': inventory.id}) }}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Modifier l'inventaire
+                    </a>
+                    <form method="post" action="{{ path('app_inventory_delete', {'id': inventory.id}) }}"
+                          onsubmit="return confirm('Supprimer cet inventaire et tous ses bons ?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ inventory.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i> Supprimer
+                        </button>
+                    </form>
+                </div>
+
+                {# Bons de l'inventaire #}
+                {% if inventory.listings is empty %}
+                    <p class="text-muted fst-italic">Aucun bon dans cet inventaire.</p>
+                {% else %}
+                    <div class="accordion" id="accordionBons{{ inventory.id }}">
+                    {% for listing in inventory.listings %}
+                        <div class="accordion-item border mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed py-2" type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#listing{{ listing.id }}">
+                                    <i class="bi bi-list-ul me-2 text-primary"></i>
+                                    {{ listing.name }}
+                                    <span class="text-muted small ms-2">{{ listing.createdAt ? listing.createdAt|date('d/m/Y') : '' }}</span>
+                                    <span class="badge bg-info text-dark ms-2">{{ listing.inventoryItems|length }} article(s)</span>
+                                </button>
+                            </h2>
+                            <div id="listing{{ listing.id }}" class="accordion-collapse collapse">
+                                <div class="accordion-body py-2">
+
+                                    {# Actions du bon #}
+                                    <div class="d-flex gap-2 mb-2">
+                                        <a href="{{ path('app_listing_edit', {'id': listing.id}) }}" class="btn btn-xs btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i> Modifier le bon
+                                        </a>
+                                        <form method="post" action="{{ path('app_listing_delete', {'id': listing.id}) }}"
+                                              onsubmit="return confirm('Supprimer ce bon ?')">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listing.id) }}">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> Supprimer
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    {# Articles du bon #}
+                                    {% if listing.inventoryItems is empty %}
+                                        <p class="text-muted fst-italic small">Aucun article dans ce bon.</p>
+                                    {% else %}
+                                        <table class="table table-sm table-bordered mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Article</th>
+                                                    <th>Quantité</th>
+                                                    <th>État</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for item in listing.inventoryItems %}
+                                                <tr>
+                                                    <td>{{ item.name }}</td>
+                                                    <td>{{ item.quantity }}</td>
+                                                    <td>{{ item.condition ?? '-' }}</td>
+                                                    <td>
+                                                        <a href="{{ path('app_inventory_item_edit', {'id': item.id}) }}" class="btn btn-xs btn-sm btn-warning py-0 px-1">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

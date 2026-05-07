@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Joueur - {{ player.firstName }} {{ player.lastName }}{% endblock %}
+
+{% block body %}
+    <h1>Fiche joueur</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ player.id }}</td>
+            </tr>
+            <tr>
+                <th>Prénom</th>
+                <td>{{ player.firstName }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ player.lastName }}</td>
+            </tr>
+            <tr>
+                <th>Date de naissance</th>
+                <td>{{ player.birthDate ? player.birthDate|date('d/m/Y') : '-' }}</td>
+            </tr>
+            <tr>
+                <th>Numéro de licence</th>
+                <td>{{ player.licenseNumber ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Numéro de maillot</th>
+                <td>{{ player.jerseyNumber ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Poste</th>
+                <td>{{ player.position ? player.position.label() : '-' }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ player.status ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Pied fort</th>
+                <td>{{ player.strongFoot ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Niveau</th>
+                <td>{{ player.level ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Équipe</th>
+                <td>{{ player.team ?? '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_player_index') }}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+    <a href="{{ path('app_player_edit', {'id': player.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+    {{ include('player/_delete_form.html.twig') }}
+
+{# ── Sanctions ── #}
+<div class="card shadow-sm mt-4">
+    <div class="card-header fw-bold bg-dark text-white">
+        <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Sanctions
+    </div>
+    <div class="card-body p-0">
+        {% if sanctions is empty %}
+            <p class="text-muted fst-italic p-3 mb-0">Aucune sanction enregistrée.</p>
+        {% else %}
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Motif</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for sanction in sanctions %}
+                    <tr>
+                        <td class="text-nowrap">{{ sanction.date|date('d/m/Y') }}</td>
+                        <td>{{ sanction.reason }}</td>
+                        <td class="text-end">
+                            <form method="post"
+                                  action="{{ path('app_player_sanction_delete', {'id': player.id, 'sid': sanction.id}) }}"
+                                  onsubmit="return confirm('Supprimer cette sanction ?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('sanction' ~ sanction.id) }}">
+                                <button class="btn btn-sm btn-outline-danger py-0">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+    <div class="card-footer">
+        <form method="post" action="{{ path('app_player_sanction_new', {'id': player.id}) }}"
+              class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label mb-1 small fw-semibold">Motif <span class="text-danger">*</span></label>
+                <input type="text" name="reason" class="form-control form-control-sm"
+                       placeholder="Ex : retard, comportement..." required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label mb-1 small fw-semibold">Date</label>
+                <input type="date" name="date" class="form-control form-control-sm"
+                       value="{{ 'now'|date('Y-m-d') }}">
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-sm btn-warning">
+                    <i class="bi bi-plus-circle"></i> Ajouter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

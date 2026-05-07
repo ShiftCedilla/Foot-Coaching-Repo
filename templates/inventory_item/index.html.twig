@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles{% endblock %}
+
+{% block body %}
+    <h1>Liste des articles</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Quantité</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for inventory_item in inventory_items %}
+            <tr>
+                <td>{{ inventory_item.id }}</td>
+                <td>{{ inventory_item.name }}</td>
+                <td>{{ inventory_item.quantity }}</td>
+                <td>{{ inventory_item.condition ?? '-' }}</td>
+                <td>
+                    <a href="{{ path('app_inventory_item_show', {'id': inventory_item.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    <a href="{{ path('app_inventory_item_edit', {'id': inventory_item.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Aucun article trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_inventory_item_new') }}" class="btn btn-dark">Ajouter un article</a>
+{% endblock %}
